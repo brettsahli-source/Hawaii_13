@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mahalo! 🌴💦</title>
+  <meta name="theme-color" content="#12344d" />
+  <style>
+    :root{
+      --bg:#eef5f8; --surface:#ffffff; --text:#10212b; --muted:#5a6f7b;
+      --line:#d8e5ea; --brand:#0f6c7a; --brand-dark:#12344d; --soft:#eaf7f9;
+      --gold:#b88a2d; --pink:#fff1f6; --shadow:0 10px 24px rgba(16,33,43,.08);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--text);
+      background:linear-gradient(180deg,#f8fbfd 0%, var(--bg) 100%);
+    }
+    .shell{max-width:1260px;margin:0 auto;padding:16px 16px 92px}
+    .hero,.card{
+      background:var(--surface);border:1px solid var(--line);border-radius:22px;
+      box-shadow:var(--shadow)
+    }
+    .hero{
+      padding:22px;margin-bottom:14px;background:linear-gradient(135deg,#fff 0%, var(--soft) 100%)
+    }
+    .hero h1{margin:0 0 8px;font-size:34px;color:var(--brand-dark)}
+    .hero p{margin:0;color:var(--muted)}
+    .top-actions,.top-tabs,.chip-row,.inline-actions,.event-actions,.assign-row{
+      display:flex;flex-wrap:wrap;gap:10px
+    }
+    .top-actions,.top-tabs,.chip-row,.inline-actions,.event-actions{margin-top:14px}
+    .btn,.chip,.tab-btn,.mini-select,.mini-input{
+      border:1px solid var(--line);border-radius:999px;padding:10px 14px;
+      font-size:13px;font-weight:700;background:#fff;color:var(--brand-dark);
+      cursor:pointer;text-decoration:none
+    }
+    .btn.primary,.tab-btn.active{background:var(--brand-dark);color:#fff;border-color:var(--brand-dark)}
+    .mini-select,.mini-input{border-radius:10px;padding:8px 10px;font-weight:400}
+    .pill{
+      display:inline-block;background:var(--soft);color:var(--brand);border:1px solid #cfe6eb;
+      border-radius:999px;padding:7px 10px;font-size:12px;font-weight:700
+    }
+    .section{display:none}
+    .section.active{display:block}
+    .grid-2{display:grid;grid-template-columns:1.25fr .75fr;gap:14px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .stack{display:grid;gap:14px}
+    .card{padding:18px}
+    .card h2{margin:0 0 10px;font-size:24px;color:var(--brand-dark)}
+    .card h3{margin:0 0 8px;font-size:18px;color:var(--brand-dark)}
+    .summary,.small,.meta{color:var(--muted)}
+    .small{font-size:13px}
+    .meta{font-size:13px}
+    .quick-itin{display:grid;gap:10px;margin-top:12px}
+    .quick-day{
+      border:1px solid var(--line);border-radius:16px;background:#fff;padding:12px;cursor:pointer
+    }
+    .quick-day strong{display:block;color:var(--brand-dark);margin-bottom:4px}
+    .event-list{display:grid;gap:12px}
+    .event{
+      background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px;
+      display:grid;grid-template-columns:96px 1fr;gap:14px
+    }
+    .timebox{
+      background:var(--soft);color:var(--brand);border:1px solid #d2e9ee;border-radius:14px;
+      padding:10px 8px;text-align:center;font-weight:700;font-size:13px
+    }
+    .event-title{margin:0 0 6px;font-size:19px;color:var(--brand-dark)}
+    .event p{margin:0 0 8px;color:var(--muted);font-size:15px}
+    .search,input,textarea,select{
+      width:100%;border:1px solid var(--line);border-radius:14px;padding:12px;font:inherit;
+      color:var(--text);background:#fff
+    }
+    textarea{min-height:100px;resize:vertical}
+    .grid-form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .toplist-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .top-card,.favorite-item{
+      border:1px solid var(--line);border-radius:16px;padding:14px;background:#fff
+    }
+    .check-row{
+      display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)
+    }
+    .check-row:last-child{border-bottom:none}
+    .note{
+      background:var(--soft);border:1px solid #cfe6eb;border-radius:14px;padding:12px
+    }
+    .pink{
+      background:var(--pink);border:1px solid #f3c7d8;border-radius:14px;padding:12px
+    }
+    .sunset{color:var(--gold);font-weight:700}
+    .link-mini{font-size:12px;font-weight:700;color:var(--brand);text-decoration:none}
+    .link-block{text-decoration:none;color:var(--brand-dark);font-weight:700}
+    .link-mini:hover,.link-block:hover{text-decoration:underline}
+    .bottom-nav{
+      position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(6,1fr);
+      border-top:1px solid var(--line);background:rgba(255,255,255,.96);backdrop-filter:blur(10px)
+    }
+    .bottom-nav button{
+      border:none;background:transparent;padding:12px 6px;font:inherit;font-size:11px;
+      font-weight:700;color:var(--muted);cursor:pointer
+    }
+    .bottom-nav button.active{color:var(--brand-dark)}
+    .fab-top{
+      position:fixed;right:14px;bottom:92px;z-index:50;background:var(--brand-dark);color:#fff;
+      border:none;border-radius:999px;padding:12px 14px;font-weight:700;cursor:pointer;box-shadow:var(--shadow)
+    }
+    .badge{
+      display:inline-block;background:#f7f3de;color:#7c6116;border:1px solid #eadca0;
+      padding:4px 8px;border-radius:999px;font-size:12px;font-weight:700
+    }
+    @media (max-width:980px){.grid-2,.grid-3,.toplist-grid{grid-template-columns:1fr}}
+    @media (max-width:720px){
+      .shell{padding:12px 12px 92px}
+      .hero h1{font-size:28px}
+      .grid-form{grid-template-columns:1fr}
+      .event{grid-template-columns:1fr}
+      .timebox{max-width:120px}
+    }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <section class="hero">
+    <h1>Mahalo! 🌴💦</h1>
+    <p>Your Hawaii elite trip app with at-a-glance itinerary, editable daily plans, lookbook, photo moments, Marital Continuing Education, favorites, add-to-day, recommendations, top restaurants, top beaches, sunrise/sunset, running, fishing, planning, packing, and contacts.</p>
+    <div class="top-actions">
+      <a class="btn" href="https://goo.gl/maps/vf6a1yf1Uwhsx1pv9?g_st=ac" target="_blank" rel="noopener">Open Custom Map 🗺️</a>
+      <button class="btn" id="exportBtn" type="button">Export Data</button>
+      <button class="btn primary" type="button" onclick="showSection('itinerary')">Open Itinerary</button>
+    </div>
+    <div class="top-tabs" id="topTabs"></div>
+  </section>
+
+  <section class="section active" id="homeSection">
+    <div class="grid-3">
+      <div class="card">
+        <h2>Today Card</h2>
+        <div id="todayCard" class="summary"></div>
+      </div>
+      <div class="card">
+        <h2>What’s Inside</h2>
+        <ul>
+          <li>At-a-glance itinerary front and center</li>
+          <li>Top 10 restaurants on each island</li>
+          <li>Top 10 beaches on each island</li>
+          <li>Favorites summary + add-to-day tools</li>
+          <li>Lookbook + photo moments + MCE per day</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Quick Start</h2>
+        <div class="inline-actions">
+          <button class="btn" onclick="showSection('itinerary')">Itinerary</button>
+          <button class="btn" onclick="showSection('restaurants')">Restaurants</button>
+          <button class="btn" onclick="showSection('beaches')">Beaches</button>
+          <button class="btn" onclick="showSection('favorites')">Favorites</button>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px;">
+      <h2>At-a-Glance Short Itinerary</h2>
+      <div class="small">All days, including flight and transfer days. Day 7 is anchored by your Hāʻena / parking reservation.</div>
+      <div id="quickItineraryHome" class="quick-itin"></div>
+    </div>
+  </section>
+
+  <section class="section" id="itinerarySection">
+    <div class="grid-2">
+      <div class="stack">
+        <div class="card">
+          <div class="inline-actions" style="margin-bottom:10px;"><button class="btn" onclick="showSection('home')">🏠 Home</button></div>
+          <h2 id="dayTitle"></h2>
+          <div id="dayDateLine" class="meta"></div>
+          <div id="daySubtitle" class="summary" style="margin-top:6px;"></div>
+          <div class="chip-row" id="dayPills"></div>
+          <div id="daySummary" class="summary" style="margin-top:10px;"></div>
+          <div id="dayAttire" class="small" style="margin-top:10px;"></div>
+          <div id="nextUp" class="pill" style="margin-top:12px;"></div>
+        </div>
+        <div class="card">
+          <h2>Choose a Day</h2>
+          <div id="dayChips" class="chip-row"></div>
+          <div id="quickItineraryTop" class="quick-itin" style="margin-top:12px;"></div>
+        </div>
+        <div class="card">
+          <h2>Timeline</h2>
+          <input id="eventSearch" class="search" placeholder="Search this day by time, place, or event..." />
+          <div id="events" class="event-list" style="margin-top:14px;"></div>
+          <div id="emptyState" class="small" style="display:none;margin-top:10px;">No matching events for this day.</div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="card">
+          <h2>Budget Snapshot</h2>
+          <div class="check-row"><strong>Estimated day spend</strong><span id="dayCost">$0</span></div>
+          <div class="check-row"><strong>Trip running total</strong><span id="tripCost">$0</span></div>
+          <div class="check-row"><strong>Remaining from $3,200</strong><span id="remainingCost">$0</span></div>
+          <div class="check-row"><strong>Trip progress</strong><span id="tripProgress">Day 1 of 9</span></div>
+        </div>
+        <div class="card">
+          <h2>Lookbook 👙</h2>
+          <div id="lookbookWrap"></div>
+        </div>
+        <div class="card">
+          <h2>Photo Moments 📸</h2>
+          <div id="photoMomentsWrap"></div>
+        </div>
+        <div class="card">
+          <h2>Marital Continuing Education 🎓</h2>
+          <div id="mceWrap"></div>
+        </div>
+        <div class="card">
+          <h2>Morning Exercise / Activation</h2>
+          <div id="exerciseWrap"></div>
+        </div>
+        <div class="card" id="addCard">
+          <h2>Add or Edit Activity</h2>
+          <div class="small">Use this for timing shifts, reservations, backup plans, meals, or live updates.</div>
+          <form id="activityForm" style="margin-top:10px;">
+            <div class="grid-form">
+              <div><label>Time</label><input id="activityTime" placeholder="8:56 AM" /></div>
+              <div><label>Estimated Cost</label><input id="activityCost" type="number" min="0" step="1" placeholder="75" /></div>
+            </div>
+            <div><label>Activity Title</label><input id="activityTitle" placeholder="Beach reset at Poipu" /></div>
+            <div><label>Location</label><input id="activityLocation" placeholder="Poipu Beach Park, Koloa, HI" /></div>
+            <div><label>Notes</label><textarea id="activityNotes" placeholder="Reservation notes, what to bring, or why this matters."></textarea></div>
+            <div class="inline-actions">
+              <button class="btn primary" id="saveBtn" type="submit">Save Activity</button>
+              <button class="btn" id="cancelEditBtn" type="button">Cancel Edit</button>
+              <button class="btn" id="resetDayBtn" type="button">Reset Day</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="restaurantsSection">
+    <div class="card">
+      <div class="inline-actions" style="margin-bottom:10px;"><button class="btn" onclick="showSection('home')">🏠 Home</button></div>
+      <h2>Restaurants by Day</h2>
+      <div id="restaurantsByDay"></div>
+      <h2 style="margin-top:18px;">Top 10 Dinner Restaurants — Big Island</h2>
+      <div id="restaurantsBigIsland" class="toplist-grid"></div>
+      <h2 style="margin-top:18px;">Top 10 Dinner Restaurants — Kauai</h2>
+      <div id="restaurantsKauai" class="toplist-grid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="beachesSection">
+    <div class="card">
+      <div class="inline-actions" style="margin-bottom:10px;"><button class="btn" onclick="showSection('home')">🏠 Home</button></div>
+      <h2>Top 10 Beaches — Big Island</h2>
+      <div id="beachesBigIsland" class="toplist-grid"></div>
+      <h2 style="margin-top:18px;">Top 10 Beaches — Kauai</h2>
+      <div id="beachesKauai" class="toplist-grid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="sunSection">
+    <div class="card">
+      <div class="inline-actions" style="margin-bottom:10px;"><button class="btn" onclick="showSection('home')">🏠 Home</button></div>
+      <h2>Best Sunset Spots</h2>
+      <div id="sunsetsWrap" class="toplist-grid"></div>
+      <h2 style="margin-top:18px;">Best Sunrise Spots</h2>
+      <div id="sunrisesWrap" class="toplist-grid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="activitiesSection">
+    <div class="card">
+      <div class="inline-actions" style="margin-bottom:10px;"><button class="btn" onclick="showSection('home')">🏠 Home</button></div>
+      <h2>Top Morning Running Paths Near the Hotels</h2>
+      <div id="runningWrap" class="toplist-grid"></div>
+      <h2 style="margin-top:18px;">Top Shore Fishing Options</h2>
+      <div id="fishingWrap" class="toplist-grid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="recommendSection">
+    <div class="card">
+      <div class="inline-actions" style="margin-bottom:10px;"><button class="btn" onclick="showSection('home')">🏠 Home</button></div>
+      <h2>Recommendations Engine ✨</h2>
+      <div class="small">Suggestions based on today’s island, day type, and your starred favorites.</div>
+      <div id="recommendWrap" class="grid-3" style="margin-top:14px;"></div>
+    </div>
+  </section>
+
+  <section class="section" id="favoritesSection">
+    <div class="card">
+      <div class="inline-actions" style="margin-bottom:10px;"><button class="btn" onclick="showSection('home')">🏠 Home</button></div>
+      <h2>Favorites Summary ⭐</h2>
+      <div class="small">Star items from any top list, then add them directly to a day with an approximate time.</div>
+      <div id="favoritesWrap" style="display:grid;gap:12px;margin-top:14px;"></div>
+    </div>
+  </section>
+
+  <section class="section" id="reservationsSection">
+    <div class="card">
+      <div class="inline-actions" style="margin-bottom:10px;"><button class="btn" onclick="showSection('home')">🏠 Home</button></div>
+      <h2>Reservations</h2>
+      <div class="small">Add reservation names, times, confirmation numbers, and notes. These save on this device.</div>
+      <form id="reservationForm" style="margin-top:10px;">
+        <div class="grid-form">
+          <div><label>Day</label><select id="resDay"></select></div>
+          <div><label>Time</label><input id="resTime" placeholder="6:30 PM" /></div>
+        </div>
+        <div><label>Reservation Name</label><input id="resName" placeholder="Lava Lava dinner" /></div>
+        <div><label>Confirmation / Notes</label><textarea id="resConf" placeholder="Confirmation number, notes, or request details."></textarea></div>
+        <div class="inline-actions"><button class="btn primary" type="submit">Save Reservation</button></div>
+      </form>
+      <div id="reservationList" style="margin-top:14px;"></div>
+    </div>
+  </section>
+
+  <section class="section" id="planningSection">
+    <div class="card">
+      <div class="inline-actions" style="margin-bottom:10px;"><button class="btn" onclick="showSection('home')">🏠 Home</button></div>
+      <h2>Planning To-Dos</h2>
+      <div id="planningWrap"></div>
+    </div>
+  </section>
+
+  <section class="section" id="packingSection">
+    <div class="card">
+      <div class="inline-actions" style="margin-bottom:10px;"><button class="btn" onclick="showSection('home')">🏠 Home</button></div>
+      <h2>Packing Checklist</h2>
+      <div class="inline-actions"><button class="btn" id="resetPackingBtn" type="button">Reset packed status</button></div>
+      <div id="packingWrap" style="margin-top:10px;"></div>
+    </div>
+  </section>
+
+  <section class="section" id="protipsSection">
+    <div class="card">
+      <div class="inline-actions" style="margin-bottom:10px;"><button class="btn" onclick="showSection('home')">🏠 Home</button></div>
+      <h2>Pro Tips</h2>
+      <div id="tipsWrap" class="grid-3"></div>
+    </div>
+  </section>
+
+  <section class="section" id="contactsSection">
+    <div class="card">
+      <div class="inline-actions" style="margin-bottom:10px;"><button class="btn" onclick="showSection('home')">🏠 Home</button></div>
+      <h2>Contacts + Key Links</h2>
+      <div id="contactsWrap"></div>
+    </div>
+  </section>
+
+  <button class="fab-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" type="button">Top ↑</button>
+  <nav class="bottom-nav" id="bottomNav"></nav>
+</div>
+
+<script>
+const DAYS = [
+  {
+    id:1,date:"2026-04-30",island:"Big Island",title:"Arrival + Settle In",
+    summary:"Travel day, check in at Mauna Lani, keep dinner easy, and start the trip smooth instead of frantic.",
+    attire:{
+      karen:"Airport-comfort set for the flight, then an easy resort dinner look: breezy white cover-up, gold sandals, polished but effortless energy.",
+      you:"Clean travel fit, then linen shirt + tailored shorts for dinner.",
+      mood:"Low-stress arrival, high reward."
+    },
+    photo_moments:[
+      {title:"Airport launch shot",where:"MSP gate or first leg",when:"Before boarding",tip:"One good departure photo, not ten."},
+      {title:"First palm-tree arrival",where:"KOA or resort approach",when:"Golden hour if timing works",tip:"Keep luggage out of frame."},
+      {title:"First-night cocktail photo",where:"Hotel bar or oceanfront table",when:"Dinner hour",tip:"Get the drink, sunset, and a little mischief in one frame."}
+    ],
+    mce:{title:"Joint Ventures & Strategic Positioning",timing:"Later evening / hotel reset",credits:"0.5 CE"},
+    exercise:{title:"Optional recovery walk",timing:"Only if energy allows after arrival",notes:"Keep this very light on travel day."},
+    events:[
+      {time:"9:17 AM",title:"Depart MSP",location:"Minneapolis–Saint Paul International Airport",notes:"Download movies, bring snacks, and settle into travel mode.",cost:20},
+      {time:"2:59 PM",title:"Depart LAX",location:"Los Angeles International Airport",notes:"Main flight leg to Kona.",cost:15},
+      {time:"5:43 PM",title:"Arrive KOA",location:"Ellison Onizuka Kona International Airport",notes:"Land on Big Island and grab luggage.",cost:0},
+      {time:"6:43 PM",title:"Pick up rental SUV",location:"Budget Car Rental Kona",notes:"Pick up the car and head north toward Mauna Lani.",cost:0},
+      {time:"8:00 PM",title:"Check in and easy dinner",location:"Mauna Lani, Auberge Resorts Collection",notes:"Keep the first night simple and close to the hotel.",cost:120}
+    ],
+    restaurants:["CanoeHouse","Lava Lava Beach Club"]
+  },
+  {
+    id:2,date:"2026-05-01",island:"Big Island",title:"Kona Coast Snorkel Tour + Lava Lava Night",
+    summary:"Booked snorkel-tour day on the Kona Coast, then regroup and roll into your anchored Lava Lava sunset dinner night.",
+    attire:{
+      karen:"Swim-ready boat look with an easy cover-up, reef-safe sun shirt option, then the blue flowy beach dress for Lava Lava dinner.",
+      you:"Boardshorts, UV swim shirt, towel and cover-up ready for the boat, then linen shirt and casual sandals for dinner.",
+      mood:"Open-water adventure first, sunset-beach-club payoff later."
+    },
+    photo_moments:[
+      {title:"Harbor departure shot",where:"Fair Wind Cruises check-in area / harbor",when:"Morning",tip:"One clean pre-boat shot before everything gets wet."},
+      {title:"Kealakekua Bay snorkel moment",where:"Kealakekua Bay",when:"Mid-tour",tip:"Capture water color, boat energy, and a quick couple shot during downtime."},
+      {title:"Lava Lava sunset dinner moment",where:"Lava Lava Beach Club",when:"Golden hour",tip:"Blue dress, drink in hand, feet near the sand = top-tier trip photo."}
+    ],
+    mce:{title:"Client Satisfaction Initiatives – Going the Extra Mile",timing:"After dinner / hotel return",credits:"0.75 CE"},
+    exercise:{title:"Light activation only",timing:"Early morning optional",notes:"Skip anything hard before the 5-hour snorkel tour."},
+    events:[
+      {time:"7:00 AM",title:"Optional light activation",location:"Mauna Lani / shoreline",notes:"Easy walk or mobility only. Keep energy for the boat day.",cost:0},
+      {time:"8:30 AM",title:"Drive to check-in",location:"78-7130 Kaleiopapa Street, Kailua-Kona, HI 96740",notes:"Bring valid photo ID, towels, light cover-up, and reef-safe mineral sunscreen only. Street parking only.",cost:0},
+      {time:"9:00 AM",title:"Kona Coast Snorkel Tour",location:"Fair Wind Cruises / Hula Kai / Capt Jack check-in office, Kailua-Kona",notes:"Booked 5-hour tour for 2 snorkelers. Boarding begins 15 minutes after listed tour time. Includes Kealakekua Bay plus a second captain-selected snorkel stop, paddleboards, snorkel gear, plant-based breakfast, lunch, and Kona coffee. Full-face masks are not permitted.",cost:320},
+      {time:"2:30 PM",title:"Tour wraps / head back north",location:"Kailua-Kona",notes:"No need to force a separate lunch stop since food is included on the tour.",cost:0},
+      {time:"5:00 PM",title:"Arrive early for Lava Lava",location:"Lava Lava Beach Club",notes:"Ask for the best toes-in-the-sand sunset seating you can get.",cost:0},
+      {time:"5:45 PM",title:"Lava Lava sunset dinner",location:"Lava Lava Beach Club",notes:"Signature fun-beach-night dinner. This is still a must-do night even after the boat day.",cost:110}
+    ],
+    restaurants:["Lava Lava Beach Club","Da Poke Shack","Huggo's On The Rocks"]
+  },
+  {
+    id:3,date:"2026-05-02",island:"Big Island",title:"Hawaiʻi Volcanoes National Park",
+    summary:"Commit to this as a real full-day park experience with craters, lava tube, and Chain of Craters Road.",
+    attire:{
+      karen:"Sporty-cute trail look: fitted tank, hat, shorts, and a wind layer that still photographs well.",
+      you:"Trail shoes, performance tee, light layer for changing weather.",
+      mood:"Adventure mode, but still camera-ready."
+    },
+    photo_moments:[
+      {title:"Crater overlook shot",where:"Kīlauea overlook",when:"Late morning",tip:"Use the crater as scale behind you, not just a zoomed-in landscape."},
+      {title:"Lava tube frame",where:"Nāhuku lava tube",when:"Midday",tip:"Use silhouette and tunnel depth."},
+      {title:"Road-to-ocean scenic shot",where:"Chain of Craters Road",when:"Afternoon",tip:"Wide landscape, tiny people for scale."}
+    ],
+    mce:{title:"Top-Down & Bottom-Up – A Dual Approach",timing:"Later evening if energy allows",credits:"0.5 CE"},
+    exercise:{title:"Skip dedicated exercise",timing:"Volcano day is the workout",notes:"Save the legs for the park."},
+    events:[
+      {time:"7:00 AM",title:"Depart resort",location:"Mauna Lani to Hawaiʻi Volcanoes National Park",notes:"Pack layers, snacks, and water.",cost:20},
+      {time:"11:00 AM",title:"Park arrival and main stops",location:"Hawaiʻi Volcanoes National Park",notes:"Visitor area, Kīlauea overlooks, and lava tube.",cost:30},
+      {time:"2:30 PM",title:"Chain of Craters Road",location:"Chain of Craters Road",notes:"Long dramatic descent toward the ocean.",cost:20},
+      {time:"6:30 PM",title:"Dinner / late park atmosphere",location:"Volcano Village",notes:"Stay later if conditions make evening views worthwhile.",cost:120}
+    ],
+    restaurants:["Volcano Village dining"]
+  },
+  {
+    id:4,date:"2026-05-03",island:"Big Island",title:"Kealakekua Snorkel + Flexible Afternoon",
+    summary:"Morning premium snorkel, then a lighter afternoon and room to recover before island transfer.",
+    attire:{
+      karen:"Bold bikini color day. Strong swimsuit, half-buttoned overshirt afterward, easy dinner polish later.",
+      you:"Performance swim trunks, dry tee ready in the bag, clean dinner switch later.",
+      mood:"Saltwater, sun, and slightly smug because the water was that good."
+    },
+    photo_moments:[
+      {title:"Boat-edge departure shot",where:"Before leaving harbor",when:"Morning",tip:"Good sunglasses photo before everyone gets soaked."},
+      {title:"Reef-water portrait",where:"Kealakekua area",when:"Mid-snorkel break",tip:"Wet hair, blue water, don't overthink it."},
+      {title:"Post-snorkel recovery drink",where:"Kona lunch stop",when:"Early afternoon",tip:"Sun-kissed and unbothered wins."}
+    ],
+    mce:{title:"Horizontal Networking & Closing the Deal",timing:"Later evening",credits:"0.75 CE"},
+    exercise:{title:"Optional light tempo training",timing:"7:00–7:40 AM only if you want it",notes:"Keep legs fresh for water day."},
+    events:[
+      {time:"8:00 AM",title:"Kealakekua Bay boat snorkel",location:"Kealakekua Bay / Captain Cook, HI",notes:"Book an early departure for the best conditions.",cost:320},
+      {time:"1:30 PM",title:"Recovery lunch",location:"Kailua-Kona",notes:"Keep this easy. The morning is the main event.",cost:60},
+      {time:"4:30 PM",title:"Resort / pool / low-key evening",location:"Mauna Lani",notes:"A great afternoon to stay flexible.",cost:40}
+    ],
+    restaurants:["CanoeHouse","Lava Lava Beach Club"]
+  },
+  {
+    id:5,date:"2026-05-04",island:"Kauai",title:"Fly to Kauai + Poipu Reset",
+    summary:"Shift from Big Island scale to Kauai atmosphere without overloading the day.",
+    attire:{
+      karen:"Travel-to-beach quick-change queen: easy set for the flight, then a bright bikini and polished dinner look later.",
+      you:"Clean travel fit, then light button-up and easy shorts for dinner.",
+      mood:"New island, same trouble."
+    },
+    photo_moments:[
+      {title:"Island transfer shot",where:"LIH arrival / Jeep pickup",when:"Morning",tip:"A quick new-island photo is enough."},
+      {title:"Poipu first-water shot",where:"Poipu Beach",when:"Early afternoon",tip:"Keep it simple and spontaneous."},
+      {title:"First Kauai dinner glow",where:"Dinner table",when:"Golden hour / dusk",tip:"One flattering candid beats ten posed ones."}
+    ],
+    mce:{title:"Leveraging Core Assets to Maximize Growth",timing:"Evening / hotel return",credits:"0.5 CE"},
+    exercise:{title:"Optional beach walk",timing:"Only if energy allows after arrival",notes:"This is a reset day, not a performance day."},
+    events:[
+      {time:"6:00 AM",title:"Drop off Big Island rental car",location:"Budget Car Rental, Kailua-Kona",notes:"Give yourself a little buffer before the flight.",cost:0},
+      {time:"8:00 AM",title:"Depart KOA for Kauai",location:"Kona International Airport",notes:"Short island hop to Lihue.",cost:20},
+      {time:"8:56 AM",title:"Arrive LIH",location:"Lihue Airport",notes:"Grab bags and keep the day moving.",cost:0},
+      {time:"9:56 AM",title:"Pick up Jeep Wrangler",location:"Kauai airport rental car area",notes:"Jeep pickup for south shore and adventure days.",cost:0},
+      {time:"12:30 PM",title:"Beach reset at Poipu",location:"Poipu Beach Park, Koloa, HI",notes:"Swim, easy snorkel, or just settle into Kauai rhythm.",cost:35},
+      {time:"6:30 PM",title:"First Kauai dinner",location:"Red Salt",notes:"A good first-night polished dinner close to the hotel.",cost:115}
+    ],
+    restaurants:["Red Salt","The Beach House","Keoki's Paradise"]
+  },
+  {
+    id:6,date:"2026-05-05",island:"Kauai",title:"South Side Zodiac Boat Snorkel Adventure",
+    summary:"Booked south-shore Zodiac snorkel morning with a lighter afternoon afterward. This is now a tight, real reservation day rather than a placeholder coast day.",
+    attire:{
+      karen:"Boat-day swimsuit, easy cover-up, secure sunglasses, and hair plan that expects spray and snorkel saltwater.",
+      you:"Easy water gear, mineral sunscreen, towel, dry clothes ready for afterward.",
+      mood:"Fast-boat, splashy, playful south-shore energy."
+    },
+    photo_moments:[
+      {title:"Check-in / before-boarding shot",where:"Poipu Road check-in area",when:"Before departure",tip:"One clean shot before you're fully in boat mode."},
+      {title:"Zodiac action moment",where:"South shore water / snorkel tour",when:"Mid-tour",tip:"Capture movement, spray, and blue water instead of trying to over-pose."},
+      {title:"Late lunch recovery photo",where:"South shore stop",when:"Afternoon",tip:"Sunglasses, drink, slightly wrecked grin."}
+    ],
+    mce:{title:"Bullish Outlook – Entering a Growth Phase",timing:"Later afternoon / evening",credits:"0.75 CE"},
+    exercise:{title:"Mobility + light cardio only",timing:"Early morning optional",notes:"No hard effort before the booked Zodiac snorkel."},
+    events:[
+      {time:"7:45 AM",title:"Check in for Zodiac snorkel",location:"3417 Poipu Road, Koloa, HI 96756",notes:"Booked Kauai’s South Side Zodiac Boat Snorkel Adventure for 2 adults. Arrive 15 minutes prior. Use the provider's Get Directions link rather than typing the address into Google Maps. Office is a block from the Texaco in Koloa on Poipu Road, opposite Koloa Fish Market, with staff in blue shirts at the back of the building.",cost:0},
+      {time:"8:00 AM",title:"South Side Zodiac Boat Snorkel Adventure",location:"Kauai Z Tours / Island Activity Group, Koloa, HI",notes:"Booking #343403145. Tour runs 8:00 AM–11:00 AM. Complete waivers online before arrival: Sign ZT Zodiac Boat Snorkel Waiver. Contact: (808) 742-7422 • snorkel@islandactivitygroup.com • kauaiztours.com.",cost:260},
+      {time:"11:15 AM",title:"Post-snorkel reset",location:"Poipu / hotel",notes:"Quick cleanup and relax before deciding on lunch.",cost:0},
+      {time:"1:00 PM",title:"Late lunch or drinks",location:"South shore Kauai",notes:"Leave room to drift a little after the morning water time.",cost:70}
+    ],
+    restaurants:["The Beach House","Keoki's Paradise"]
+  },
+  {
+    id:7,date:"2026-05-06",island:"Kauai",title:"Hāʻena / Kalalau Entry Day",
+    summary:"This day is anchored by your Hāʻena State Park entry + parking reservation. It is the most physical day of the trip.",
+    attire:{
+      karen:"Sporty and dangerous: fitted hike gear, hat, and a post-hike switch that says yes, somehow still hot after all that.",
+      you:"Go practical first: trail shoes, light shirt, extra water, dry clothes for later.",
+      mood:"Earned-it energy."
+    },
+    photo_moments:[
+      {title:"Trail start shot",where:"Kalalau trailhead",when:"Morning",tip:"Take one while you still look fresh."},
+      {title:"Big coast payoff photo",where:"Scenic trail section",when:"Late morning",tip:"Use the cliffs and coastline behind you."},
+      {title:"Post-hike victory meal",where:"Hanalei lunch",when:"Afternoon",tip:"Sweaty, wrecked, happy. That’s the point."}
+    ],
+    mce:{title:"Mutual Investment Opportunities",timing:"Optional short version only",credits:"0.25 CE"},
+    exercise:{title:"Skip dedicated exercise",timing:"The hike is the workout",notes:"Do not stack extra cardio here."},
+    events:[
+      {time:"5:15 AM",title:"Depart hotel",location:"Koʻa Kea Resort / Poipu base",notes:"Early coffee, light fuel, and go. Download everything before leaving.",cost:10},
+      {time:"6:15 AM",title:"Stage for park entry",location:"Hāʻena State Park",notes:"Have your reservation PDF and ID ready. There is no reliable cell service on route or at the park.",cost:0},
+      {time:"6:30 AM",title:"Reserved park entry + parking window begins",location:"Hāʻena State Park / Keʻe area",notes:"Booked entry + parking start window.",cost:20},
+      {time:"8:00 AM",title:"Begin Kalalau / Hanakāpīʻai stretch",location:"Kalalau Trail, Kauai, HI",notes:"Carry enough water and do not underpack food.",cost:0},
+      {time:"2:30 PM",title:"Post-hike meal",location:"Hanalei, Kauai, HI",notes:"Plan food right after the hike.",cost:120},
+      {time:"7:30 PM",title:"Easy evening recovery",location:"Poipu / hotel",notes:"Do not overschedule after a big legs day.",cost:30}
+    ],
+    restaurants:["Bar Acuda","Tahiti Nui"]
+  },
+  {
+    id:8,date:"2026-05-07",island:"Kauai",title:"Waimea Canyon + Bond Night",
+    summary:"Scenic payoff day with canyon lookouts and the trip’s dress-up Bond Night at Merriman’s Kauai.",
+    attire:{
+      karen:"Bond dress night. Sleek, darker-toned dress with strong sunset energy. This is the full elevated look.",
+      you:"Relaxed scenic-day clothes first, then crisp button-down and cleaner night-out fit for dinner.",
+      mood:"Victory lap."
+    },
+    photo_moments:[
+      {title:"Kalalau Lookout shot",where:"Lookout area",when:"Late morning",tip:"Landscape and wind-in-the-hair photo both work here."},
+      {title:"West side lunch moment",where:"Shrimp / lunch stop",when:"Midday",tip:"Keep it fun, not posed."},
+      {title:"Bond Night sunset silhouette",where:"Merriman’s Kauai",when:"Sunset",tip:"This is one of the trip’s top 3 photos. Make it count."}
+    ],
+    mce:{title:"Long-term Investments & Liquidity Events",timing:"After dinner / later evening",credits:"1.0 CE"},
+    exercise:{title:"Run & Waterfalls",timing:"7:00–8:15 AM if desired",notes:"Best scenic run morning on Kauai if you want one more strong effort."},
+    events:[
+      {time:"7:00 AM",title:"Optional scenic morning run",location:"Mahaʻulepu Heritage Trail / Poipu zone",notes:"Strong optional workout morning if you want it.",cost:0},
+      {time:"8:30 AM",title:"Depart for Waimea side",location:"Poipu to Waimea Canyon",notes:"A more relaxed morning start works well here.",cost:10},
+      {time:"10:00 AM",title:"Waimea Canyon and Kalalau Lookout",location:"Waimea Canyon State Park",notes:"Big reward, low chaos, and easy photo payoff.",cost:20},
+      {time:"1:00 PM",title:"Lunch on west side",location:"Waimea area",notes:"Great day for shrimp or casual scenic lunch.",cost:60},
+      {time:"5:30 PM",title:"Arrive early for Bond Night dinner",location:"Merriman's Kauai",notes:"Request the best sunset-forward seating you can get.",cost:0},
+      {time:"6:15 PM",title:"Bond Night dinner",location:"Merriman's Kauai",notes:"This is the trip’s elevated signature dinner night.",cost:140}
+    ],
+    restaurants:["Merriman's Kauai","The Beach House","Tidepools"]
+  },
+  {
+    id:9,date:"2026-05-08",island:"Kauai",title:"Departure",
+    summary:"Simple, no-chaos closing morning with coffee and enough room to breathe.",
+    attire:{
+      karen:"Airport-comfort but still put together.",
+      you:"Travel-clean, easy layers, zero chaos.",
+      mood:"Tired, happy, and already thinking about doing it again."
+    },
+    photo_moments:[
+      {title:"Last coffee shot",where:"Near hotel or airport route",when:"Morning",tip:"Goodbye photo without overdoing it."},
+      {title:"One final island frame",where:"Airport approach or quick beach detour if time allows",when:"Morning",tip:"Keep it simple."}
+    ],
+    mce:{title:"Course completion + credit reconciliation",timing:"Optional reflection only",credits:"0.25 CE"},
+    exercise:{title:"Skip formal workout",timing:"Departure day",notes:"A simple walk is enough."},
+    events:[
+      {time:"8:00 AM",title:"Coffee and light breakfast",location:"Near hotel or airport route",notes:"Keep it simple and leave time for packing and the drive.",cost:45}
+    ],
+    restaurants:["Coffee + light breakfast"]
+  }
+];
+
+const CONTACTS = [
+  ["Big Island Hotel","Mauna Lani, Auberge Resorts Collection","https://auberge.com/mauna-lani/"],
+  ["Kauai Hotel","Koʻa Kea Resort, Poipu","https://www.koakea.com/"],
+  ["Big Island Airport","Kona International Airport (KOA)","https://airports.hawaii.gov/koa/"],
+  ["Kauai Airport","Lihue Airport (LIH)","https://airports.hawaii.gov/lih/"],
+  ["Lava Lava Beach Club","Waikoloa","https://www.lavalavabeachclub.com/bigisland"],
+  ["Merriman's Kauai","Poipu","https://www.merrimanshawaii.com/location/kauai/"],
+  ["Red Salt","Koʻa Kea / Poipu","https://redsaltkauai.com/"],
+  ["The Beach House","Koloa","https://www.the-beach-house.com/"],
+  ["Custom Trip Map","Open shared map","https://goo.gl/maps/vf6a1yf1Uwhsx1pv9?g_st=ac"],
+  ["Hāʻena Access Info","State park info","https://dlnr.hawaii.gov/dsp/parks/kauai/haena-state-park/"]
+];
+
+const PLANNING = [
+  ["Review Hāʻena / Kalalau access and rules","Important before the hike day.","https://dlnr.hawaii.gov/dsp/parks/kauai/haena-state-park/"],
+  ["Check Hawaiʻi Volcanoes National Park conditions","Useful before Day 3.","https://www.nps.gov/havo/index.htm"],
+  ["Open custom trip map","Use before leaving each morning.","https://goo.gl/maps/vf6a1yf1Uwhsx1pv9?g_st=ac"],
+  ["Review Lava Lava Beach Club details","Good sunset dinner target on Big Island.","https://www.lavalavabeachclub.com/bigisland"],
+  ["Check airport details for LIH","Helpful on transfer and departure days.","https://airports.hawaii.gov/lih/"]
+];
+
+const PACKING = [
+  ["Travel docs + IDs","IDs, confirmation screenshots, chargers, headphones"],
+  ["Plane comfort","Blanket to share, gum, lip balm, snacks, water bottle"],
+  ["Beach","Swimsuits, coverup, sandals, reef-safe sunscreen, hats"],
+  ["Snorkel / water","Dry bag, towel, extra shirt, sunglasses strap"],
+  ["Hiking","Trail shoes, socks, small pack, water, snacks, sun shirt"],
+  ["Dinner / evenings","Casual polished dinner outfits, Bond-night-ready look, light layer"],
+  ["Car / day bag","Phone charger, backup battery, wipes, receipts pouch"],
+  ["Health / misc","Basic meds, blister care, aloe, bug spray"]
+];
+
+const RESTAURANTS = {
+  bigIsland: [
+    {name:"CanoeHouse",type:"Japanese-inspired / Hawaii regional",vibe:"Polished oceanfront",price:"$$$",website:"https://auberge.com/mauna-lani/dine/canoe-house/",maps:"https://www.google.com/maps/search/?api=1&query=CanoeHouse%20Mauna%20Lani",mustOrder:["fresh catch","sushi","chef specials"],why:"Best blend of location, quality, and close-to-hotel convenience.",sunset:"Excellent"},
+    {name:"Lava Lava Beach Club",type:"Beachfront island fare + cocktails",vibe:"Relaxed beach club",price:"$$",website:"https://www.lavalavabeachclub.com/bigisland",maps:"https://www.google.com/maps/search/?api=1&query=Lava%20Lava%20Beach%20Club%20Waikoloa",mustOrder:["fish tacos","mai tai","coconut shrimp"],why:"Great toes-in-the-sand sunset energy and easy fun vibe.",sunset:"Excellent"},
+    {name:"Merriman's Waimea",type:"Farm-to-table Hawaii regional",vibe:"Upcountry polished",price:"$$$",website:"https://www.merrimanshawaii.com/location/waimea/",maps:"https://www.google.com/maps/search/?api=1&query=Merriman%27s%20Waimea",mustOrder:["mac nut fish","kalua pig quesadilla","mai tai"],why:"One of the strongest overall meals on the island if you want quality over view.",sunset:"No sunset focus"},
+    {name:"Napua at Mauna Lani Beach Club",type:"Island seafood + cocktails",vibe:"Casual beachfront upscale",price:"$$$",website:"https://www.napua.com/",maps:"https://www.google.com/maps/search/?api=1&query=Napua%20Mauna%20Lani",mustOrder:["poke","fresh catch","lilikoʻi dessert"],why:"Excellent nearby sunset dinner with very little friction from the hotel.",sunset:"Great"},
+    {name:"ʻULU",type:"Seafood + sushi",vibe:"Luxury resort dinner",price:"$$$",website:"https://www.fourseasons.com/hualalai/dining/restaurants/ulu/",maps:"https://www.google.com/maps/search/?api=1&query=%27ULU%20Hualalai",mustOrder:["sushi","fresh catch","seafood tower"],why:"Polished, scenic, and strong if you want a special dinner feel.",sunset:"Great"},
+    {name:"Beach Tree",type:"Italian / coastal",vibe:"Refined oceanfront",price:"$$$",website:"https://www.fourseasons.com/hualalai/dining/restaurants/beach_tree/",maps:"https://www.google.com/maps/search/?api=1&query=Beach%20Tree%20Hualalai",mustOrder:["pizza","pasta","cocktails"],why:"Good sunset dinner option with a lighter coastal style.",sunset:"Great"},
+    {name:"Tommy Bahama Waikoloa",type:"American / island grill",vibe:"Lively casual",price:"$$",website:"https://www.tommybahama.com/restaurants-bar/hawaii/the-shops-at-mauna-lani",maps:"https://www.google.com/maps/search/?api=1&query=Tommy%20Bahama%20Waikoloa",mustOrder:["coconut shrimp","fish tacos","mai tai"],why:"Low-friction and reliable when you want something fun and easy.",sunset:"No sunset focus"},
+    {name:"Pueo's Osteria",type:"Italian",vibe:"Neighborhood gem",price:"$$",website:"https://pueososteria.com/",maps:"https://www.google.com/maps/search/?api=1&query=Pueo%27s%20Osteria",mustOrder:["pasta","meatballs","wood-fired dishes"],why:"Good break from fish-forward dinners.",sunset:"No sunset focus"},
+    {name:"Brown's Beach House",type:"Hawaii regional",vibe:"Classic resort dining",price:"$$$",website:"https://www.fairmont.com/hawaii/",maps:"https://www.google.com/maps/search/?api=1&query=Brown%27s%20Beach%20House%20Hawaii",mustOrder:["fresh fish","lobster","dessert"],why:"Classic west-facing resort sunset dinner energy.",sunset:"Great"},
+    {name:"Roy's Waikoloa",type:"Hawaii regional fusion",vibe:"Polished casual",price:"$$$",website:"https://www.royyamaguchi.com/roys-waikoloa",maps:"https://www.google.com/maps/search/?api=1&query=Roy%27s%20Waikoloa",mustOrder:["butterfish","short ribs","sashimi"],why:"Dependable fallback if you want a known quantity.",sunset:"No sunset focus"}
+  ],
+  kauai: [
+    {name:"Red Salt",type:"Modern Hawaiian + sushi",vibe:"Polished oceanfront",price:"$$$",website:"https://redsaltkauai.com/",maps:"https://www.google.com/maps/search/?api=1&query=Red%20Salt%20Koloa",mustOrder:["ahi poke","sushi rolls","butterfish"],why:"Best near-hotel polished dinner with minimal friction.",sunset:"Good"},
+    {name:"The Beach House",type:"Seafood + island classics",vibe:"Classic oceanfront dinner",price:"$$$",website:"https://www.the-beach-house.com/",maps:"https://www.google.com/maps/search/?api=1&query=The%20Beach%20House%20Koloa",mustOrder:["seafood trio","lobster","mai tai"],why:"One of the island's best classic sunset restaurants.",sunset:"Excellent"},
+    {name:"Merriman's Kauai",type:"Farm-to-table Hawaii regional",vibe:"Refined but relaxed",price:"$$$",website:"https://www.merrimanshawaii.com/location/kauai/",maps:"https://www.google.com/maps/search/?api=1&query=Merriman%27s%20Kauai",mustOrder:["mac nut fish","mai tai","seasonal specials"],why:"Strong food plus serious sunset potential in Poipu.",sunset:"Excellent"},
+    {name:"Tidepools",type:"Modern island seafood + steak",vibe:"Romantic resort dining",price:"$$$",website:"https://www.hyatt.com/grand-hyatt/en-US/kauai-grand-hyatt-kauai-resort-and-spa/dining",maps:"https://www.google.com/maps/search/?api=1&query=Tidepools%20Koloa",mustOrder:["fresh fish","steak","desserts"],why:"Great special-occasion setting near the hotel.",sunset:"Scenic water setting"},
+    {name:"Keoki's Paradise",type:"Island fare + tropical bar",vibe:"Lush casual",price:"$$",website:"https://www.keokisparadise.com/",maps:"https://www.google.com/maps/search/?api=1&query=Keoki%27s%20Paradise%20Koloa",mustOrder:["hula pie","fish tacos","cocktails"],why:"Good casual fallback with strong island feel.",sunset:"Not sunset-driven"},
+    {name:"Eating House 1849",type:"Hawaii regional comfort",vibe:"Lively casual",price:"$$",website:"https://www.eatinghouse1849.com/",maps:"https://www.google.com/maps/search/?api=1&query=Eating%20House%201849%20Kauai",mustOrder:["poke nachos","plantation-style dishes","cocktails"],why:"Great Poipu-area flavor without a big production.",sunset:"No sunset focus"},
+    {name:"Bar Acuda",type:"Tapas / small plates",vibe:"Stylish Hanalei dinner",price:"$$$",website:"https://www.baracuda.com/",maps:"https://www.google.com/maps/search/?api=1&query=Bar%20Acuda%20Hanalei",mustOrder:["small plates","local fish","seasonal specials"],why:"Best north shore post-hike dinner if you stay up there long enough.",sunset:"No sunset focus"},
+    {name:"Duke's Kauai",type:"Seafood + steak + beach bar energy",vibe:"Classic Hawaii casual",price:"$$",website:"https://www.dukeskauai.com/",maps:"https://www.google.com/maps/search/?api=1&query=Duke%27s%20Kauai",mustOrder:["hula pie","fish","mai tai"],why:"Reliable and easy if you want broad appeal and easier Lihue logistics.",sunset:"Good"},
+    {name:"Gaylord's at Kilohana",type:"Hawaii regional",vibe:"Garden estate dining",price:"$$$",website:"https://www.gaylordskauai.com/",maps:"https://www.google.com/maps/search/?api=1&query=Gaylord%27s%20at%20Kilohana",mustOrder:["fresh fish","farm salads","cocktails"],why:"Good scenic alternative to all-oceanfront, all-the-time.",sunset:"No sunset focus"},
+    {name:"Japanese Grandma's Cafe",type:"Japanese",vibe:"Small polished neighborhood spot",price:"$$",website:"https://www.japanesegrandmas.com/",maps:"https://www.google.com/maps/search/?api=1&query=Japanese%20Grandma%27s%20Cafe%20Koloa",mustOrder:["sushi","donburi","small plates"],why:"Excellent change-of-pace near Poipu when you want Japanese instead of resort dining.",sunset:"No sunset focus"}
+  ]
+};
+
+const BEACHES = {
+  bigIsland: [
+    {name:"Hapuna Beach",area:"Kohala Coast",wildlife:"Occasional turtles, reef fish",snorkel:"Good on calm days near rocky ends",fishing:"Not a fishing-focused beach",crowd:"Moderate to busy",why:"Best big white-sand swim beach near your hotel.",maps:"https://www.google.com/maps/search/?api=1&query=Hapuna%20Beach%20State%20Recreation%20Area"},
+    {name:"Mauna Kea Beach (Kaunaʻoa)",area:"Kohala Coast",wildlife:"Fish, occasional turtles",snorkel:"Good at rocky ends when calm",fishing:"Not fishing-focused",crowd:"Moderate",why:"Classic postcard beach with beautiful sand and strong swim conditions.",maps:"https://www.google.com/maps/search/?api=1&query=Mauna%20Kea%20Beach%20Hawaii"},
+    {name:"Kua Bay (Maniniʻōwali)",area:"North Kona",wildlife:"Fish, seasonal dolphins offshore",snorkel:"Good when calm",fishing:"Not ideal for shore fishing",crowd:"Busy",why:"One of the prettiest clear-water beaches on the island.",maps:"https://www.google.com/maps/search/?api=1&query=Kua%20Bay%20Hawaii"},
+    {name:"Waialea / Beach 69",area:"Kohala Coast",wildlife:"Fish, turtles",snorkel:"Very good on calm days",fishing:"Some nearby shoreline spots",crowd:"Moderate",why:"Shadier, more local-feeling option with good snorkel appeal.",maps:"https://www.google.com/maps/search/?api=1&query=Beach%2069%20Hawaii"},
+    {name:"Spencer Beach Park",area:"Kawaihae",wildlife:"Fish, occasional turtles",snorkel:"Fair to good",fishing:"Better nearby than most swim beaches",crowd:"Moderate",why:"Calmer water and easy beach day logistics.",maps:"https://www.google.com/maps/search/?api=1&query=Spencer%20Beach%20Park%20Hawaii"},
+    {name:"Anaehoʻomalu Bay (A-Bay)",area:"Waikoloa",wildlife:"Turtles, fish",snorkel:"Fair",fishing:"Some shoreline interest nearby",crowd:"Busy",why:"Great for sunsets, paddle, and easy access near resorts.",maps:"https://www.google.com/maps/search/?api=1&query=Anaehoomalu%20Bay%20Hawaii"},
+    {name:"Kahaluʻu Beach Park",area:"Kailua-Kona",wildlife:"Turtles, reef fish",snorkel:"Excellent beginner snorkel",fishing:"No",crowd:"Busy",why:"Best easy-access snorkel stop on your side of the island.",maps:"https://www.google.com/maps/search/?api=1&query=Kahaluu%20Beach%20Park%20Kailua-Kona"},
+    {name:"Magic Sands",area:"Kailua-Kona",wildlife:"Fish",snorkel:"Can be rough",fishing:"No",crowd:"Moderate",why:"Good quick-stop beach if you are already in Kona and conditions are calm.",maps:"https://www.google.com/maps/search/?api=1&query=Magic%20Sands%20Beach%20Kailua-Kona"},
+    {name:"Punaluʻu Black Sand Beach",area:"South Big Island",wildlife:"Sea turtles",snorkel:"Not the main draw",fishing:"No",crowd:"Moderate",why:"Best black-sand wildlife stop if you are already making the volcano drive.",maps:"https://www.google.com/maps/search/?api=1&query=Punaluu%20Black%20Sand%20Beach"},
+    {name:"Hoʻokena Beach Park",area:"South Kona",wildlife:"Dolphins offshore sometimes, fish",snorkel:"Good",fishing:"Better local-style shoreline appeal",crowd:"Lower",why:"More local-feeling water stop with less resort energy.",maps:"https://www.google.com/maps/search/?api=1&query=Hookena%20Beach%20Park"}
+  ],
+  kauai: [
+    {name:"Poipu Beach",area:"South Shore",wildlife:"Turtles, monk seals",snorkel:"Good in protected areas",fishing:"Not the main draw",crowd:"Busy",why:"Best easy-access beach near your hotel and one of the island's most practical bases.",maps:"https://www.google.com/maps/search/?api=1&query=Poipu%20Beach%20Park"},
+    {name:"Makua / Tunnels Beach",area:"North Shore",wildlife:"Turtles, reef fish",snorkel:"Excellent when calm",fishing:"No",crowd:"Moderate",why:"Best advanced-style snorkel scenery beach on Kauai when conditions cooperate.",maps:"https://www.google.com/maps/search/?api=1&query=Tunnels%20Beach%20Kauai"},
+    {name:"Hanalei Bay",area:"North Shore",wildlife:"Occasional dolphins offshore",snorkel:"Not the primary draw",fishing:"Some shoreline casting nearby",crowd:"Moderate",why:"Most cinematic broad-bay setting on Kauai.",maps:"https://www.google.com/maps/search/?api=1&query=Hanalei%20Bay"},
+    {name:"Anini Beach",area:"North Shore",wildlife:"Fish, turtles",snorkel:"Good in calmer inner reef areas",fishing:"Some shoreline potential",crowd:"Lower to moderate",why:"Calmer-feeling north shore option with less crowd energy than Tunnels.",maps:"https://www.google.com/maps/search/?api=1&query=Anini%20Beach%20Kauai"},
+    {name:"Keʻe Beach",area:"Hāʻena",wildlife:"Fish, turtles",snorkel:"Very good when calm",fishing:"No",crowd:"Controlled by access",why:"Beautiful end-of-road beach that feels like a true special stop.",maps:"https://www.google.com/maps/search/?api=1&query=Kee%20Beach%20Kauai"},
+    {name:"Lydgate Beach Park",area:"East Side",wildlife:"Reef fish",snorkel:"Good in protected pools",fishing:"No",crowd:"Moderate",why:"Good safer east-side swim/snorkel option if weather changes elsewhere.",maps:"https://www.google.com/maps/search/?api=1&query=Lydgate%20Beach%20Park"},
+    {name:"Salt Pond Beach Park",area:"West Side",wildlife:"Fish",snorkel:"Fair",fishing:"Some nearby shoreline appeal",crowd:"Moderate",why:"Best beach pairing if you are already doing Waimea side.",maps:"https://www.google.com/maps/search/?api=1&query=Salt%20Pond%20Beach%20Park"},
+    {name:"Shipwreck Beach",area:"Poipu / Mahaʻulepu",wildlife:"Occasional turtles",snorkel:"Not the main draw",fishing:"No",crowd:"Moderate",why:"Best dramatic coastline beach near the hotel and strong sunrise spot.",maps:"https://www.google.com/maps/search/?api=1&query=Shipwreck%20Beach%20Kauai"},
+    {name:"Kalapaki Beach",area:"Lihue",wildlife:"Fish",snorkel:"Light",fishing:"No",crowd:"Moderate",why:"Easy-access arrival/departure day beach if you want something near the airport zone.",maps:"https://www.google.com/maps/search/?api=1&query=Kalapaki%20Beach"},
+    {name:"Kiahuna Beach",area:"Poipu",wildlife:"Turtles sometimes",snorkel:"Fair",fishing:"No",crowd:"Moderate",why:"Good south shore alternative when you want Poipu area without the exact Poipu Beach scene.",maps:"https://www.google.com/maps/search/?api=1&query=Kiahuna%20Beach%20Kauai"}
+  ]
+};
+
+const SUNSETS = {
+  bigIsland: [
+    {name:"Lava Lava Beach Club shoreline",why:"Easy sunset dinner + drinks combo near hotel",crowd:"Moderate",maps:"https://www.google.com/maps/search/?api=1&query=Lava%20Lava%20Beach%20Club%20Waikoloa"},
+    {name:"CanoeHouse shoreline",why:"Elegant sunset with dinner upgrade potential",crowd:"Moderate",maps:"https://www.google.com/maps/search/?api=1&query=CanoeHouse%20Mauna%20Lani"},
+    {name:"Hapuna Beach",why:"Big open horizon and excellent beach colors",crowd:"Moderate",maps:"https://www.google.com/maps/search/?api=1&query=Hapuna%20Beach"},
+    {name:"Mauna Kea Beach",why:"Classic west-facing beach sunset",crowd:"Moderate",maps:"https://www.google.com/maps/search/?api=1&query=Mauna%20Kea%20Beach%20Hawaii"},
+    {name:"Anaehoʻomalu Bay",why:"Easy-access sunset with palm silhouettes",crowd:"Busy",maps:"https://www.google.com/maps/search/?api=1&query=Anaehoomalu%20Bay"}
+  ],
+  kauai: [
+    {name:"The Beach House",why:"One of the strongest sunset-dinner pairings on the island",crowd:"Busy",maps:"https://www.google.com/maps/search/?api=1&query=The%20Beach%20House%20Koloa"},
+    {name:"Merriman's Kauai",why:"Excellent sunset dining in Poipu",crowd:"Moderate",maps:"https://www.google.com/maps/search/?api=1&query=Merriman%27s%20Kauai"},
+    {name:"Poipu Beach",why:"Easy near-hotel sunset stop",crowd:"Busy",maps:"https://www.google.com/maps/search/?api=1&query=Poipu%20Beach%20Park"},
+    {name:"Hanalei Bay",why:"Best dramatic mountain + sunset combo",crowd:"Moderate",maps:"https://www.google.com/maps/search/?api=1&query=Hanalei%20Bay"},
+    {name:"Salt Pond Beach Park",why:"Good west-side option if you are already doing Waimea side",crowd:"Moderate",maps:"https://www.google.com/maps/search/?api=1&query=Salt%20Pond%20Beach%20Park"}
+  ]
+};
+
+const SUNRISES = {
+  bigIsland: [
+    {name:"Mauna Kea Summit",why:"Most epic sunrise on the island if you are willing to plan for it",crowd:"Lower",maps:"https://www.google.com/maps/search/?api=1&query=Mauna%20Kea%20Summit"},
+    {name:"Kailua Bay seawall area",why:"Easy sunrise near Kona if you are already on that side",crowd:"Lower",maps:"https://www.google.com/maps/search/?api=1&query=Kailua%20Bay%20Kona"},
+    {name:"Puako shoreline",why:"Quiet coastal sunrise walk option",crowd:"Lower",maps:"https://www.google.com/maps/search/?api=1&query=Puako%20Hawaii"}
+  ],
+  kauai: [
+    {name:"Shipwreck Beach",why:"Best easy south shore sunrise near the hotel",crowd:"Lower",maps:"https://www.google.com/maps/search/?api=1&query=Shipwreck%20Beach%20Kauai"},
+    {name:"Poipu coastal edge",why:"Simple low-friction sunrise close to base",crowd:"Lower",maps:"https://www.google.com/maps/search/?api=1&query=Poipu%20Beach%20Park"},
+    {name:"Kalapaki Beach",why:"Good if your timing lines up with airport / Lihue side",crowd:"Lower",maps:"https://www.google.com/maps/search/?api=1&query=Kalapaki%20Beach"}
+  ]
+};
+
+const RUNNING = {
+  bigIsland: [
+    {name:"Mauna Lani coastal + resort path loop",miles:"5–8 miles",why:"Best near-hotel scenic run with ocean sections and easy logistics",maps:"https://www.google.com/maps/search/?api=1&query=Mauna%20Lani%20Resort%20Hawaii"},
+    {name:"Mauna Lani + Puako extension",miles:"8–10 miles",why:"Good longer effort if you want a real morning run without driving",maps:"https://www.google.com/maps/search/?api=1&query=Puako%20Hawaii"},
+    {name:"Waikoloa resort road combo",miles:"5–7 miles",why:"Decent paved option when you want a flatter effort",maps:"https://www.google.com/maps/search/?api=1&query=Waikoloa%20Beach%20Resort"}
+  ],
+  kauai: [
+    {name:"Poipu Beach path + local roads loop",miles:"5–6 miles",why:"Best easy near-hotel daily run option",maps:"https://www.google.com/maps/search/?api=1&query=Poipu%20Beach%20Park"},
+    {name:"Mahaʻulepu Heritage Trail out-and-back",miles:"5–10 miles",why:"Best scenic challenge run near the hotel with coastline payoff",maps:"https://www.google.com/maps/search/?api=1&query=Maha%27ulepu%20Heritage%20Trail"},
+    {name:"Koloa + Poipu road loop",miles:"6–8 miles",why:"Good if you want pavement and flexibility over rugged trail",maps:"https://www.google.com/maps/search/?api=1&query=Koloa%20Town%20Kauai"}
+  ]
+};
+
+const FISHING = {
+  bigIsland: [
+    {name:"Kona shoreline access points",why:"Best general casual shore-fishing zone on your island mix",maps:"https://www.google.com/maps/search/?api=1&query=Kailua-Kona%20shoreline"},
+    {name:"Puako shoreline",why:"Local-feeling shoreline option north of the hotel zone",maps:"https://www.google.com/maps/search/?api=1&query=Puako%20Hawaii"},
+    {name:"Kawaihae area shoreline",why:"Another practical side option near the Kohala zone",maps:"https://www.google.com/maps/search/?api=1&query=Kawaihae%20Hawaii"}
+  ],
+  kauai: [
+    {name:"South shore shoreline spots",why:"Most practical casual shore-fishing window from your hotel base",maps:"https://www.google.com/maps/search/?api=1&query=Poipu%20Kauai%20shoreline"},
+    {name:"Hanalei area shoreline",why:"Worth considering if paired with north shore day time",maps:"https://www.google.com/maps/search/?api=1&query=Hanalei%20Kauai%20shoreline"}
+  ]
+};
+
+const PRO_TIPS = {
+  "Restaurant Tips 🍽️": [
+    "Lava Lava is best treated as a sunset beach-club meal rather than a rushed stop.",
+    "For oceanfront places, earlier arrival improves your odds of a better table or at least a calmer drink before dinner.",
+    "One strong sunset dinner per island is enough; the rest can be easier and more spontaneous.",
+    "Lunch should stay flexible. Dinner should be the anchor.",
+    "At places known for fish or island specials, order their signature or fresh catch first."
+  ],
+  "Water + Snorkel Tips 🐠": [
+    "Morning usually gives you the best shot at calmer, clearer water.",
+    "If the surface looks rough, pivot to a beach walk, lunch, or scenic stop and re-evaluate later.",
+    "Always keep a dry shirt, towel, and sunglasses strap in the car.",
+    "Reef-safe sunscreen only."
+  ],
+  "Hike + Adventure Tips 👣": [
+    "Earlier departure beats almost every other crowd-avoidance strategy.",
+    "Plan your post-hike meal before you start the hike.",
+    "Do not stack a second major activity after Hāʻena / Kalalau day.",
+    "Bring more water than you think you need."
+  ],
+  "Execution Tips 💯": [
+    "Use the app the night before to lock in departure times.",
+    "Screenshot confirmations before travel days.",
+    "Use search inside a day instead of scrolling.",
+    "Export your app data once mid-trip as a backup."
+  ]
+};
+
+const APP_KEY = "mahalo-elite-v2";
+const RES_KEY = "mahalo-elite-reservations-v2";
+const PACK_KEY = "mahalo-elite-packing-v2";
+const FAV_KEY = "mahalo-elite-favorites-v2";
+
+const SECTIONS = [
+  ["home","Home"],["itinerary","Itinerary"],["restaurants","Food"],
+  ["beaches","Beaches"],["sun","Sun"],["activities","Top Picks"],
+  ["recommend","Recs"],["favorites","Favorites"],["reservations","Resy"],
+  ["planning","Plan"],["protips","Tips"],["contacts","Contacts"]
+];
+
+let data = loadData();
+let reservations = loadReservations();
+let packingState = loadPacking();
+let favorites = loadFavorites();
+let currentDayId = 1;
+let currentSection = "home";
+
+function cloneDefaults(){ return JSON.parse(JSON.stringify(DAYS)); }
+function loadData(){ const s = localStorage.getItem(APP_KEY); if(s){ try { return JSON.parse(s); } catch(e){} } return cloneDefaults(); }
+function saveData(){ localStorage.setItem(APP_KEY, JSON.stringify(data)); }
+function loadReservations(){ const s = localStorage.getItem(RES_KEY); if(s){ try { return JSON.parse(s); } catch(e){} } return []; }
+function saveReservations(){ localStorage.setItem(RES_KEY, JSON.stringify(reservations)); }
+function loadPacking(){ const s = localStorage.getItem(PACK_KEY); if(s){ try { return JSON.parse(s); } catch(e){} } return {}; }
+function savePacking(){ localStorage.setItem(PACK_KEY, JSON.stringify(packingState)); }
+function loadFavorites(){ const s = localStorage.getItem(FAV_KEY); if(s){ try { return JSON.parse(s); } catch(e){} } return {}; }
+function saveFavorites(){ localStorage.setItem(FAV_KEY, JSON.stringify(favorites)); }
+function getDay(id){ return data.find(d => d.id === id); }
+function currentDay(){ return getDay(currentDayId); }
+
+function displayDate(dateStr){
+  const d = new Date(dateStr + "T12:00:00");
+  const weekday = d.toLocaleDateString("en-US", { weekday: "long" });
+  const monthDay = d.toLocaleDateString("en-US", { month: "long", day: "numeric" });
+  return { weekday, monthDay, long: `${weekday} — ${monthDay}` };
+}
+
+function dayTitle(day){
+  const dd = displayDate(day.date);
+  return `Day ${day.id} — ${dd.weekday} — ${dd.monthDay} — ${day.title}`;
+}
+
+function mapLink(q){
+  return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q || "");
+}
+
+function totalForDay(day){ return day.events.reduce((s,e)=> s + (Number(e.cost)||0), 0); }
+function totalTrip(){ return data.reduce((s,d)=> s + totalForDay(d), 0); }
+
+function detectToday(){
+  const today = new Date().toISOString().slice(0,10);
+  const match = data.find(d => d.date === today);
+  if(match) currentDayId = match.id;
+}
+
+function showSection(key){
+  currentSection = key;
+  const map = {
+    home:"homeSection", itinerary:"itinerarySection", restaurants:"restaurantsSection",
+    beaches:"beachesSection", sun:"sunSection", activities:"activitiesSection",
+    recommend:"recommendSection", favorites:"favoritesSection", reservations:"reservationsSection",
+    planning:"planningSection", packing:"packingSection", protips:"protipsSection", contacts:"contactsSection"
+  };
+  document.querySelectorAll(".section").forEach(el => el.classList.remove("active"));
+  const chosen = document.getElementById(map[key] || "homeSection");
+  if(chosen) chosen.classList.add("active");
+  buildTabs();
+  window.scrollTo({ top:0, behavior:"smooth" });
+}
+
+function buildTabs(){
+  const top = document.getElementById("topTabs");
+  const bottom = document.getElementById("bottomNav");
+  top.innerHTML = "";
+  bottom.innerHTML = "";
+  SECTIONS.forEach(([key,label]) => {
+    const btn = document.createElement("button");
+    btn.className = "tab-btn" + (currentSection === key ? " active" : "");
+    btn.textContent = label;
+    btn.onclick = () => showSection(key);
+    top.appendChild(btn);
+
+    const b = document.createElement("button");
+    b.textContent = label;
+    b.className = currentSection === key ? "active" : "";
+    b.onclick = () => showSection(key);
+    bottom.appendChild(b);
+  });
+}
+
+function topItems(){
+  return [
+    ...RESTAURANTS.bigIsland.map(x => ({...x, category:"Restaurant"})),
+    ...RESTAURANTS.kauai.map(x => ({...x, category:"Restaurant"})),
+    ...BEACHES.bigIsland.map(x => ({...x, category:"Beach"})),
+    ...BEACHES.kauai.map(x => ({...x, category:"Beach"})),
+    ...SUNSETS.bigIsland.map(x => ({...x, category:"Sunset"})),
+    ...SUNSETS.kauai.map(x => ({...x, category:"Sunset"})),
+    ...SUNRISES.bigIsland.map(x => ({...x, category:"Sunrise"})),
+    ...SUNRISES.kauai.map(x => ({...x, category:"Sunrise"})),
+    ...RUNNING.bigIsland.map(x => ({...x, category:"Running"})),
+    ...RUNNING.kauai.map(x => ({...x, category:"Running"})),
+    ...FISHING.bigIsland.map(x => ({...x, category:"Fishing"})),
+    ...FISHING.kauai.map(x => ({...x, category:"Fishing"}))
+  ];
+}
+
+function favoriteKey(item){ return item.category + "::" + item.name; }
+function isFav(item){ return !!favorites[favoriteKey(item)]; }
+function toggleFav(item){
+  const key = favoriteKey(item);
+  favorites[key] = !favorites[key];
+  saveFavorites();
+  renderAll();
+}
+function favStar(item){ return isFav(item) ? "⭐" : "☆"; }
+
+function topItemCard(item, extraHtml=""){
+  const div = document.createElement("div");
+  div.className = "top-card";
+  const site = item.website ? `<a class="link-block" href="${item.website}" target="_blank" rel="noopener">Website / Info</a>` : "";
+  const maps = item.maps ? `<a class="link-mini" href="${item.maps}" target="_blank" rel="noopener">Google Maps ↗</a>` : "";
+  const why = item.why ? `<div class="meta"><strong>Why it made the list:</strong> ${item.why}</div>` : "";
+  const must = item.mustOrder ? `<div class="meta"><strong>Must try:</strong> ${item.mustOrder.join(", ")}</div>` : "";
+  const wildlife = item.wildlife ? `<div class="meta"><strong>Wildlife:</strong> ${item.wildlife}</div>` : "";
+  const snorkel = item.snorkel ? `<div class="meta"><strong>Snorkel:</strong> ${item.snorkel}</div>` : "";
+  const fishing = item.fishing ? `<div class="meta"><strong>Fishing:</strong> ${item.fishing}</div>` : "";
+  const crowd = item.crowd ? `<div class="meta"><strong>Crowd:</strong> ${item.crowd}</div>` : "";
+  const sunset = item.sunset ? `<div class="meta"><span class="sunset">☀ ${item.sunset}</span></div>` : "";
+  const vibe = item.vibe ? `<div class="meta">${item.type} • ${item.vibe} • ${item.price}</div>` : (item.type ? `<div class="meta">${item.type}</div>` : "");
+  const area = item.area ? `<div class="meta"><strong>Area:</strong> ${item.area}</div>` : "";
+  const miles = item.miles ? `<div class="meta"><strong>Distance:</strong> ${item.miles}</div>` : "";
+
+  div.innerHTML = `
+    <h3>${favStar(item)} ${item.name}</h3>
+    ${vibe}
+    ${area}
+    ${miles}
+    ${sunset}
+    ${wildlife}
+    ${snorkel}
+    ${fishing}
+    ${crowd}
+    ${why}
+    ${must}
+    <div class="inline-actions" style="margin-top:10px;">
+      ${site}
+      ${maps}
+      <button class="btn" type="button">Favorite</button>
+    </div>
+    ${extraHtml}
+  `;
+  div.querySelector("button").onclick = () => toggleFav(item);
+  return div;
+}
+
+function quickAddUI(){
+  const dayOptions = data.map(d => `<option value="${d.id}">Day ${d.id} • ${displayDate(d.date).monthDay}</option>`).join("");
+  return `<div class="assign-row"><select class="mini-select">${dayOptions}</select><input class="mini-input" placeholder="Approx. time"><button class="btn" type="button">Add to day</button></div>`;
+}
+
+function attachQuickAdd(card, item){
+  const btn = card.querySelector(".assign-row button");
+  if(!btn) return;
+  btn.onclick = () => {
+    const row = card.querySelector(".assign-row");
+    const dayId = Number(row.querySelector("select").value);
+    const time = row.querySelector("input").value || "TBD";
+    const day = getDay(dayId);
+    day.events.push({
+      time,
+      title:item.name,
+      location:item.name,
+      notes:item.why || item.type || "Added from top lists",
+      cost:0
+    });
+    saveData();
+    renderAll();
+    showSection("itinerary");
+  };
+}
+
+function renderQuickItinerary(){
+  ["quickItineraryHome","quickItineraryTop"].forEach(id => {
+    const wrap = document.getElementById(id);
+    if(!wrap) return;
+    wrap.innerHTML = "";
+    data.forEach(day => {
+      const div = document.createElement("div");
+      div.className = "quick-day";
+      const events = day.events.map(ev => `${ev.time} ${ev.title}`).join(" • ");
+      div.innerHTML = `<strong>${dayTitle(day)} • ${day.island}</strong><div class="small">${events}</div><div class="small"><strong>Karen attire:</strong> ${day.attire.karen}</div>`;
+      div.onclick = () => { currentDayId = day.id; renderAll(); showSection("itinerary"); };
+      wrap.appendChild(div);
+    });
+  });
+}
+
+function renderTodayCard(){
+  const d = currentDay();
+  const first = d.events[0] || {};
+  document.getElementById("todayCard").innerHTML = `<strong>${dayTitle(d)}</strong><br>${first.time || ""} – ${first.title || ""}<br><span class="small">${d.summary}</span>`;
+}
+
+function renderDayChips(){
+  const wrap = document.getElementById("dayChips");
+  wrap.innerHTML = "";
+  data.forEach(day => {
+    const btn = document.createElement("button");
+    btn.className = "chip" + (day.id === currentDayId ? " btn primary" : "");
+    btn.textContent = `Day ${day.id} • ${displayDate(day.date).weekday} • ${displayDate(day.date).monthDay}`;
+    btn.onclick = () => { currentDayId = day.id; renderAll(); };
+    wrap.appendChild(btn);
+  });
+}
+
+function renderLookbook(){
+  const lb = currentDay().attire;
+  document.getElementById("lookbookWrap").innerHTML = `
+    <div class="pink"><strong>Karen:</strong> ${lb.karen}</div>
+    <div class="small" style="margin-top:8px;"><strong>You:</strong> ${lb.you}</div>
+    <div class="small" style="margin-top:8px;"><strong>Vibe:</strong> ${lb.mood}</div>
+  `;
+}
+
+function renderPhotoMoments(){
+  const wrap = document.getElementById("photoMomentsWrap");
+  wrap.innerHTML = "";
+  currentDay().photo_moments.forEach(pm => {
+    const row = document.createElement("div");
+    row.className = "check-row";
+    row.innerHTML = `<span><strong>${pm.title}</strong><div class="small">${pm.where} • ${pm.when} • ${pm.tip}</div></span>`;
+    wrap.appendChild(row);
+  });
+}
+
+function renderMCE(){
+  const m = currentDay().mce;
+  document.getElementById("mceWrap").innerHTML = `
+    <div class="note">
+      <div class="badge">Continuing Education</div>
+      <div style="margin-top:8px;"><strong>${m.title}</strong></div>
+      <div class="small">Timing: ${m.timing}</div>
+      <div class="small">Credit Hours: ${m.credits}</div>
+    </div>
+  `;
+}
+
+function renderExercise(){
+  const e = currentDay().exercise;
+  document.getElementById("exerciseWrap").innerHTML = `
+    <div class="note">
+      <strong>${e.title}</strong>
+      <div class="small">Timing: ${e.timing}</div>
+      <div class="small">${e.notes}</div>
+    </div>
+  `;
+}
+
+function renderItinerary(){
+  const day = currentDay();
+  document.getElementById("dayTitle").textContent = dayTitle(day);
+  document.getElementById("dayDateLine").textContent = displayDate(day.date).long + " • " + day.island;
+  document.getElementById("daySubtitle").textContent = day.summary;
+  document.getElementById("daySummary").textContent = day.summary;
+  document.getElementById("dayAttire").innerHTML = `<strong>Attire summary:</strong> ${day.attire.karen}`;
+  document.getElementById("nextUp").textContent = `Next up: ${day.events[0]?.time || "TBD"} — ${day.events[0]?.title || "No events"}`;
+  document.getElementById("tripProgress").textContent = `Day ${day.id} of ${data.length}`;
+
+  const pills = document.getElementById("dayPills");
+  pills.innerHTML = "";
+  [day.island, day.mce.title, day.exercise.title].forEach(tag => {
+    const span = document.createElement("span");
+    span.className = "pill";
+    span.textContent = tag;
+    pills.appendChild(span);
+  });
+
+  renderDayChips();
+  renderCosts();
+  renderEvents(document.getElementById("eventSearch").value || "");
+  renderLookbook();
+  renderPhotoMoments();
+  renderMCE();
+  renderExercise();
+}
+
+function renderCosts(){
+  const day = currentDay();
+  document.getElementById("dayCost").textContent = "$" + totalForDay(day).toLocaleString();
+  document.getElementById("tripCost").textContent = "$" + totalTrip().toLocaleString();
+  document.getElementById("remainingCost").textContent = "$" + Math.max(0, 3200 - totalTrip()).toLocaleString();
+}
+
+function eventCard(ev, idx){
+  const div = document.createElement("div");
+  div.className = "event";
+  div.innerHTML = `
+    <div class="timebox">${ev.time || "TBD"}</div>
+    <div>
+      <h3 class="event-title">${ev.title}</h3>
+      <p><strong>Location:</strong> ${ev.location || "No location yet"}</p>
+      <p>${ev.notes || ""}</p>
+      <div class="event-actions">
+        <a class="chip" href="${mapLink(ev.location)}" target="_blank" rel="noopener">Google Maps 📍</a>
+        <span class="chip">Cost: $${Number(ev.cost || 0).toLocaleString()}</span>
+        <button class="chip" type="button">Edit</button>
+        <button class="chip" type="button">Duplicate</button>
+        <button class="chip" type="button">Delete</button>
+      </div>
+    </div>
+  `;
+  const [edit, dup, del] = div.querySelectorAll("button");
+  edit.onclick = () => editEvent(idx);
+  dup.onclick = () => duplicateEvent(idx);
+  del.onclick = () => deleteEvent(idx);
+  return div;
+}
+
+function renderEvents(filterText){
+  const day = currentDay();
+  const wrap = document.getElementById("events");
+  const empty = document.getElementById("emptyState");
+  wrap.innerHTML = "";
+  const q = (filterText || "").trim().toLowerCase();
+  const filtered = day.events.filter(ev =>
+    (ev.title || "").toLowerCase().includes(q) ||
+    (ev.location || "").toLowerCase().includes(q) ||
+    (ev.notes || "").toLowerCase().includes(q) ||
+    (ev.time || "").toLowerCase().includes(q)
+  );
+  filtered.forEach(ev => {
+    const idx = day.events.indexOf(ev);
+    wrap.appendChild(eventCard(ev, idx));
+  });
+  empty.style.display = filtered.length ? "none" : "block";
+}
+
+function editEvent(idx){
+  const ev = currentDay().events[idx];
+  document.getElementById("activityTime").value = ev.time || "";
+  document.getElementById("activityCost").value = Number(ev.cost || 0);
+  document.getElementById("activityTitle").value = ev.title || "";
+  document.getElementById("activityLocation").value = ev.location || "";
+  document.getElementById("activityNotes").value = ev.notes || "";
+  document.getElementById("activityForm").dataset.editIndex = String(idx);
+  document.getElementById("saveBtn").textContent = "Update Activity";
+  showSection("itinerary");
+  document.getElementById("addCard").scrollIntoView({behavior:"smooth"});
+}
+
+function clearFormState(){
+  document.getElementById("activityForm").reset();
+  delete document.getElementById("activityForm").dataset.editIndex;
+  document.getElementById("saveBtn").textContent = "Save Activity";
+}
+
+function duplicateEvent(idx){
+  const day = currentDay();
+  day.events.splice(idx + 1, 0, JSON.parse(JSON.stringify(day.events[idx])));
+  saveData();
+  renderAll();
+}
+
+function deleteEvent(idx){
+  currentDay().events.splice(idx, 1);
+  saveData();
+  renderAll();
+}
+
+function resetCurrentDay(){
+  const original = DAYS.find(d => d.id === currentDayId);
+  const idx = data.findIndex(d => d.id === currentDayId);
+  data[idx] = JSON.parse(JSON.stringify(original));
+  saveData();
+  clearFormState();
+  renderAll();
+}
+
+function renderRestaurantsByDay(){
+  const wrap = document.getElementById("restaurantsByDay");
+  wrap.innerHTML = "";
+  data.forEach(day => {
+    const div = document.createElement("div");
+    div.className = "check-row";
+    div.innerHTML = `<strong>${dayTitle(day)}</strong><span class="small">${(day.restaurants || []).join(" • ")}</span>`;
+    wrap.appendChild(div);
+  });
+}
+
+function renderRestaurantLists(){
+  [["bigIsland","restaurantsBigIsland"],["kauai","restaurantsKauai"]].forEach(([key,elId]) => {
+    const wrap = document.getElementById(elId);
+    wrap.innerHTML = "";
+    RESTAURANTS[key].forEach(item => {
+      item.category = "Restaurant";
+      const card = topItemCard(item, quickAddUI());
+      attachQuickAdd(card, item);
+      wrap.appendChild(card);
+    });
+  });
+}
+
+function renderBeachLists(){
+  [["bigIsland","beachesBigIsland"],["kauai","beachesKauai"]].forEach(([key,elId]) => {
+    const wrap = document.getElementById(elId);
+    wrap.innerHTML = "";
+    BEACHES[key].forEach(item => {
+      item.category = "Beach";
+      const card = topItemCard(item, quickAddUI());
+      attachQuickAdd(card, item);
+      wrap.appendChild(card);
+    });
+  });
+}
+
+function renderSunLists(){
+  const wrap1 = document.getElementById("sunsetsWrap");
+  const wrap2 = document.getElementById("sunrisesWrap");
+  wrap1.innerHTML = "";
+  wrap2.innerHTML = "";
+
+  [["Big Island", SUNSETS.bigIsland], ["Kauai", SUNSETS.kauai]].forEach(([label, items]) => {
+    const col = document.createElement("div");
+    col.className = "card";
+    col.innerHTML = `<h3>${label}</h3>`;
+    items.forEach(item => {
+      item.category = "Sunset";
+      const card = topItemCard(item, quickAddUI());
+      attachQuickAdd(card, item);
+      col.appendChild(card);
+    });
+    wrap1.appendChild(col);
+  });
+
+  [["Big Island", SUNRISES.bigIsland], ["Kauai", SUNRISES.kauai]].forEach(([label, items]) => {
+    const col = document.createElement("div");
+    col.className = "card";
+    col.innerHTML = `<h3>${label}</h3>`;
+    items.forEach(item => {
+      item.category = "Sunrise";
+      const card = topItemCard(item, quickAddUI());
+      attachQuickAdd(card, item);
+      col.appendChild(card);
+    });
+    wrap2.appendChild(col);
+  });
+}
+
+function renderActivityLists(){
+  const runWrap = document.getElementById("runningWrap");
+  const fishWrap = document.getElementById("fishingWrap");
+  runWrap.innerHTML = "";
+  fishWrap.innerHTML = "";
+
+  [["Big Island", RUNNING.bigIsland], ["Kauai", RUNNING.kauai]].forEach(([label, items]) => {
+    const col = document.createElement("div");
+    col.className = "card";
+    col.innerHTML = `<h3>${label}</h3>`;
+    items.forEach(item => {
+      item.category = "Running";
+      const card = topItemCard(item, quickAddUI());
+      attachQuickAdd(card, item);
+      col.appendChild(card);
+    });
+    runWrap.appendChild(col);
+  });
+
+  [["Big Island", FISHING.bigIsland], ["Kauai", FISHING.kauai]].forEach(([label, items]) => {
+    const col = document.createElement("div");
+    col.className = "card";
+    col.innerHTML = `<h3>${label}</h3>`;
+    items.forEach(item => {
+      item.category = "Fishing";
+      const card = topItemCard(item, quickAddUI());
+      attachQuickAdd(card, item);
+      col.appendChild(card);
+    });
+    fishWrap.appendChild(col);
+  });
+}
+
+function renderRecommendations(){
+  const wrap = document.getElementById("recommendWrap");
+  wrap.innerHTML = "";
+  const day = currentDay();
+  const starred = topItems().filter(isFav);
+  const recs = [];
+
+  if(starred.length){
+    recs.push({title:"Based on your favorites", text:`You already starred ${starred[0].name}. Strong candidate if it fits today's rhythm.`});
+  }
+  if(/arrival|travel/i.test(day.title)){
+    recs.push({title:"Low-friction play", text:"One anchor meal, one easy stop, no extra logistics."});
+  } else if(/Kalalau|Hāʻena|hike/i.test(day.title)){
+    recs.push({title:"Best fit for today", text:"Keep dinner easy and plan your recovery meal before you leave."});
+  } else if(/snorkel|boat/i.test(day.title)){
+    recs.push({title:"Best fit for today", text:"Morning water wins. Keep a dry shirt in the car and afternoon flexible."});
+  } else {
+    recs.push({title:"Balanced-day recommendation", text:"One marquee activity, one scenic meal, and room for one spontaneous stop."});
+  }
+  recs.push({title:"Crowd strategy", text:"Earlier departures improve parking, water conditions, and flexibility."});
+  recs.push({title:"Food strategy", text:"Anchor dinner, keep lunch flexible, and use the Food section for your best sunset option."});
+
+  recs.forEach(r => {
+    const div = document.createElement("div");
+    div.className = "card";
+    div.innerHTML = `<h3>${r.title}</h3><div class="small">${r.text}</div>`;
+    wrap.appendChild(div);
+  });
+}
+
+function renderFavorites(){
+  const wrap = document.getElementById("favoritesWrap");
+  wrap.innerHTML = "";
+  const items = topItems().filter(isFav);
+  if(!items.length){
+    wrap.innerHTML = '<div class="small">No favorites yet. Tap Favorite in any top list section.</div>';
+    return;
+  }
+  items.forEach(item => {
+    const div = document.createElement("div");
+    div.className = "favorite-item";
+    const options = data.map(d => `<option value="${d.id}">Day ${d.id} • ${displayDate(d.date).monthDay}</option>`).join("");
+    div.innerHTML = `
+      <h3>${item.name}</h3>
+      <div class="meta">${item.category}${item.type ? " • " + item.type : ""}</div>
+      <div class="small">${item.why || ""}</div>
+      <div class="assign-row">
+        <select>${options}</select>
+        <input placeholder="Approx. time" />
+        <button class="btn" type="button">Add to day</button>
+      </div>
+    `;
+    div.querySelector("button").onclick = () => {
+      const dayId = Number(div.querySelector("select").value);
+      const time = div.querySelector("input").value || "TBD";
+      const day = getDay(dayId);
+      day.events.push({time, title:item.name, location:item.name, notes:item.why || item.type || "Added from favorites", cost:0});
+      saveData();
+      renderAll();
+      showSection("itinerary");
+    };
+    wrap.appendChild(div);
+  });
+}
+
+function renderReservations(){
+  const wrap = document.getElementById("reservationList");
+  wrap.innerHTML = "";
+  if(!reservations.length){
+    wrap.innerHTML = '<div class="small">No reservations saved yet.</div>';
+    return;
+  }
+  reservations.forEach((r, idx) => {
+    const day = getDay(r.dayId);
+    const row = document.createElement("div");
+    row.className = "check-row";
+    row.innerHTML = `<strong>${day ? dayTitle(day) : "Day " + r.dayId} • ${r.name} • ${r.time || "Time TBD"}</strong><span class="small">${r.notes || ""}</span>`;
+    const del = document.createElement("button");
+    del.className = "btn";
+    del.textContent = "Delete";
+    del.onclick = () => {
+      reservations.splice(idx, 1);
+      saveReservations();
+      renderReservations();
+    };
+    row.appendChild(del);
+    wrap.appendChild(row);
+  });
+}
+
+function populateResDays(){
+  const sel = document.getElementById("resDay");
+  sel.innerHTML = "";
+  data.forEach(day => {
+    const opt = document.createElement("option");
+    opt.value = day.id;
+    opt.textContent = dayTitle(day);
+    sel.appendChild(opt);
+  });
+}
+
+function renderPlanning(){
+  const wrap = document.getElementById("planningWrap");
+  wrap.innerHTML = "";
+  PLANNING.forEach(([label,note,url]) => {
+    const row = document.createElement("div");
+    row.className = "check-row";
+    row.innerHTML = `<span><a class="link-block" href="${url}" target="_blank" rel="noopener">${label}</a><div class="small">${note}</div></span><span><a class="link-mini" href="${url}" target="_blank" rel="noopener">Open ↗</a></span>`;
+    wrap.appendChild(row);
+  });
+}
+
+function renderPacking(){
+  const wrap = document.getElementById("packingWrap");
+  wrap.innerHTML = "";
+  PACKING.forEach(([label,detail], i) => {
+    const row = document.createElement("div");
+    row.className = "check-row";
+    row.innerHTML = `<span><input type="checkbox" data-pack="${i}" ${packingState[i] ? "checked" : ""}> <strong>${label}</strong></span><span class="small">${detail}</span>`;
+    wrap.appendChild(row);
+  });
+  wrap.querySelectorAll("input[data-pack]").forEach(cb => {
+    cb.onchange = (e) => {
+      packingState[e.target.dataset.pack] = e.target.checked;
+      savePacking();
+    };
+  });
+}
+
+function renderTips(){
+  const wrap = document.getElementById("tipsWrap");
+  wrap.innerHTML = "";
+  Object.entries(PRO_TIPS).forEach(([title, tips]) => {
+    const div = document.createElement("div");
+    div.className = "card";
+    div.innerHTML = `<h3>${title}</h3><ul>${tips.map(t => `<li>${t}</li>`).join("")}</ul>`;
+    wrap.appendChild(div);
+  });
+}
+
+function renderContacts(){
+  const wrap = document.getElementById("contactsWrap");
+  wrap.innerHTML = "";
+  CONTACTS.forEach(([label, detail, url]) => {
+    const row = document.createElement("div");
+    row.className = "check-row";
+    row.innerHTML = `<strong>${label}</strong><span><a class="link-block" href="${url}" target="_blank" rel="noopener">${detail}</a></span>`;
+    wrap.appendChild(row);
+  });
+}
+
+function renderAll(){
+  buildTabs();
+  renderTodayCard();
+  renderQuickItinerary();
+  renderItinerary();
+  renderRestaurantsByDay();
+  renderRestaurantLists();
+  renderBeachLists();
+  renderSunLists();
+  renderActivityLists();
+  renderRecommendations();
+  renderFavorites();
+  populateResDays();
+  renderReservations();
+  renderPlanning();
+  renderPacking();
+  renderTips();
+  renderContacts();
+}
+
+document.getElementById("activityForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  const payload = {
+    time: document.getElementById("activityTime").value.trim(),
+    title: document.getElementById("activityTitle").value.trim(),
+    location: document.getElementById("activityLocation").value.trim(),
+    notes: document.getElementById("activityNotes").value.trim(),
+    cost: Number(document.getElementById("activityCost").value || 0)
+  };
+  if(!payload.title){
+    alert("Add an activity title first.");
+    return;
+  }
+  const editIndex = this.dataset.editIndex;
+  const day = currentDay();
+  if(editIndex !== undefined){
+    day.events[Number(editIndex)] = payload;
+  } else {
+    day.events.push(payload);
+  }
+  saveData();
+  clearFormState();
+  renderAll();
+  document.getElementById("events").scrollIntoView({behavior:"smooth"});
+});
+
+document.getElementById("eventSearch").addEventListener("input", (e) => renderEvents(e.target.value));
+document.getElementById("cancelEditBtn").addEventListener("click", clearFormState);
+document.getElementById("resetDayBtn").addEventListener("click", resetCurrentDay);
+
+document.getElementById("exportBtn").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify({days:data, reservations, packingState, favorites}, null, 2)], {type:"application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "mahalo-trip-data.json";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(a.href);
+});
+
+document.getElementById("reservationForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  reservations.push({
+    dayId: Number(document.getElementById("resDay").value),
+    time: document.getElementById("resTime").value.trim(),
+    name: document.getElementById("resName").value.trim(),
+    notes: document.getElementById("resConf").value.trim()
+  });
+  saveReservations();
+  this.reset();
+  renderReservations();
+});
+
+document.getElementById("resetPackingBtn").addEventListener("click", () => {
+  packingState = {};
+  savePacking();
+  renderPacking();
+});
+
+detectToday();
+buildTabs();
+renderAll();
+showSection("home");
+</script>
+</body>
+</html>
